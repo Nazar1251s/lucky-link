@@ -6,6 +6,13 @@
 **Стек:** PHP 8.4, Laravel 13, MySQL 8.4.
 
 
+## dev
+```bash
+docker compose exec app php artisan migrate
+
+```
+
+
 ## Запуск через Docker
 
 Потрібен Docker із Compose.
