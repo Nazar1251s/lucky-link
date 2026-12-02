@@ -32,7 +32,8 @@ class Link extends Model
 
     public function deactivate(): void
     {
-        $this->update(['deactivated_at' => now()]);
+        $this->deactivated_at = now();
+        $this->save();
     }
 
     public function user(): BelongsTo
@@ -53,6 +54,6 @@ class Link extends Model
 
     public function resolveRouteBinding($value, $field = null): self
     {
-        return static::active()->where('token', $value)->firstOrFail();
+        return static::query()->active()->where('token', $value)->firstOrFail();
     }
 }
