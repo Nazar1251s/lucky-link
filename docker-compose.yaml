@@ -10,8 +10,6 @@ services:
     environment:
       COMPOSER_HOME: /tmp/composer
       DB_HOST: mysql
-      DB_DATABASE: lucky
-      DB_USERNAME: lucky
       DB_PASSWORD: secret
     depends_on:
       mysql:

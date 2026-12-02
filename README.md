@@ -12,6 +12,8 @@ docker compose exec app php artisan migrate
 docker compose exec app php artisan make:request RegisterRequest
 docker compose exec app php artisan route:list --except-vendor
 
+docker compose exec app php artisan test
+docker compose exec app ./vendor/bin/pint
 ```
 
 
