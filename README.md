@@ -26,12 +26,16 @@ git clone https://github.com/Nazar1251s/lucky-link lucky-link
 cd lucky-link
 cp .env.example .env
 docker compose up -d --build
-docker compose exec app php artisan key:generate
 ```
 
 Під час першого запуску контейнер `app` встановлює залежності Composer і виконує міграції, тому це може тривати близько хвилини.
 
-Відкрити http://localhost:8000.
+```bash
+# дочекатися, поки контейнер app встановить залежності (docker compose logs -f app)
+docker compose exec app php artisan key:generate
+```
+
+Відкрити http://localhost:8000
 
 Якщо порт 8000 зайнятий: `APP_PORT=8090 docker compose up -d`.
 
