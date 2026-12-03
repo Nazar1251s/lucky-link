@@ -35,6 +35,16 @@ class LinkTest extends TestCase
         $this->get(route('link.show', $link))->assertNotFound();
     }
 
+    public function test_expired_link_cannot_be_regenerated(): void
+    {
+        $link = Link::issueFor(User::factory()->create());
+
+        $this->travel(8)->days();
+
+        $this->post(route('link.regenerate', $link))->assertNotFound();
+        $this->assertSame(1, Link::count());
+    }
+
     public function test_deactivated_link_is_not_accessible(): void
     {
         $link = Link::issueFor(User::factory()->create());
